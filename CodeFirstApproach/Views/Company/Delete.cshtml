@@ -1,0 +1,39 @@
+﻿@model IEnumerable<CodeFirstApproach.Models.Product>
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+<h2>Delete</h2>
+
+<p>
+    @Html.ActionLink("Create New", "Create")
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.PName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.PDiscription)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.PName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.PDiscription)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "Edit", new { id=item.PId }) |
+            @Html.ActionLink("Details", "Details", new { id=item.PId }) |
+            @Html.ActionLink("Delete", "Delete", new { id=item.PId })
+        </td>
+    </tr>
+}
+
+</table>
